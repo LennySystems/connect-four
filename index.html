@@ -4,23 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lenny Systems: Connect Four</title>
-<style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #10141c; color: #e8ecf2;
-         font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; }
-  main { max-width: 34rem; padding: 2rem; }
-  h1 { font-size: 2.2rem; margin: 0 0 .5rem; }
-  .dots { font-size: 2rem; letter-spacing: .4rem; margin: 1rem 0; }
-  a { color: #ffcc4d; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <h1>Connect Four</h1>
-  <div class="dots" aria-hidden="true">🔴🟡🔴🟡</div>
-  <p>Being built live on stream, from an empty folder, with Claude.</p>
-  <p>Watch it come together on <a href="https://twitch.tv/lennysystems">Twitch</a> or
-     <a href="https://www.youtube.com/@lennysystems">YouTube</a>, then come back here to play.</p>
-  <p>Last time it was checkers: <a href="https://lennysystems-checkers.pages.dev">play it here</a>.</p>
+
+  <div class="controls">
+    <label>AI level
+      <select id="level">
+        <option value="1">Easy</option>
+        <option value="2" selected>Medium</option>
+        <option value="3">Hard</option>
+      </select>
+    </label>
+    <label>First move
+      <select id="first">
+        <option value="human" selected>You</option>
+        <option value="ai">AI</option>
+      </select>
+    </label>
+    <button id="hint" type="button" aria-keyshortcuts="H">Hint</button>
+    <button id="undo" type="button">Undo</button>
+    <button id="newgame" type="button">New game</button>
+  </div>
+
+  <div id="status" class="status" aria-live="polite">Your move</div>
+
+  <div id="lane" class="lane" aria-hidden="true"></div>
+  <div id="board" class="board" role="group" aria-label="Board: 7 columns. Arrow keys choose a column, Enter drops a disc, or press 1 to 7. H gives a hint."></div>
+  <div id="announce" class="sr-only" aria-live="assertive"></div>
+
+  <p class="foot">
+    Built live on stream with Claude:
+    <a href="https://twitch.tv/lennysystems">Twitch</a> ·
+    <a href="https://www.youtube.com/@lennysystems">YouTube</a> ·
+    last time: <a href="https://lennysystems-checkers.pages.dev">checkers</a>
+  </p>
 </main>
+<canvas id="confetti"></canvas>
+<script src="game.js"></script>
 </body>
 </html>
